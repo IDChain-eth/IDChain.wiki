@@ -1,4 +1,3 @@
-## Joining the Idchain Network
 
 ### Building on Ubuntu
 
