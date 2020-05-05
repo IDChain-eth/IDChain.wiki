@@ -75,11 +75,11 @@ Please enter a passphrase now.
 Passphrase:
 Repeat Passphrase:
 Address: {...}
+$ rm key.priv
 # Creating password file to unlock account using that
 $ echo "YOUR PASSPHRASE" > password.txt
 $ geth --datadir . --syncmode full --port 30329 --networkid 74 --gasprice 1 --unlock "YOUR ADDRESS" --password password.txt --mine --allow-insecure-unlock
 ```
-_You can remove the password.txt and key.priv files after running the `geth`._
 
 #### Adding the New Validator Address to Static Peers List
 It's a good practice to add `enode` address for all validators to `static-nodes.json` file hosted on `http://idchain.brightid.org/files/static-nodes.json` to enable decentralized access to all peers for everyone that want to join the network.
