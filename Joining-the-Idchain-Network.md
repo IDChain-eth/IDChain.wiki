@@ -19,10 +19,10 @@ $ cd ~
 $ mkdir node
 $ cd node
 # Initializing the node by genesis file
-$ wget http://idchain.brightid.org/files/idchain-genesis.json
+$ wget http://idchain.one/files/idchain-genesis.json
 $ geth --datadir . init idchain-genesis.json
 # Setting static peers
-$ wget http://idchain.brightid.org/files/static-nodes.json
+$ wget http://idchain.one/files/static-nodes.json
 # Running the node
 $ geth --datadir . --networkid 74
 ```
@@ -63,10 +63,10 @@ $ cd ~
 $ mkdir node
 $ cd node
 # Initializing the node by genesis file
-$ wget http://idchain.brightid.org/files/idchain-genesis.json
+$ wget http://idchain.one/files/idchain-genesis.json
 $ geth --datadir . init idchain-genesis.json
 # Setting static peers
-$ wget http://idchain.brightid.org/files/static-nodes.json
+$ wget http://idchain.one/files/static-nodes.json
 # importing the address proposed as validator to network
 $ echo "YOUR PRIVATE KEY" > key.priv
 $ geth account import --datadir . key.priv
@@ -82,7 +82,7 @@ $ geth --datadir . --syncmode full --port 30329 --networkid 74 --gasprice 1 --un
 ```
 
 #### Adding the New Validator Address to Static Peers List
-It's a good practice to add `enode` address for all validators to `static-nodes.json` file hosted on `http://idchain.brightid.org/files/static-nodes.json` to enable decentralized access to all peers for everyone that want to join the network.
+It's a good practice to add `enode` address for all validators to `static-nodes.json` file hosted on `http://idchain.one/files/static-nodes.json` to enable decentralized access to all peers for everyone that want to join the network.
 The new validator can find its node id by:
 ```shell
 $ cd ~/node
