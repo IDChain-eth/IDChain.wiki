@@ -1,1 +1,1 @@
-Welcome to the idchain wiki!
+Welcome to the IDChain wiki!
