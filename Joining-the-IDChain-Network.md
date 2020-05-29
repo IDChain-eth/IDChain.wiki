@@ -4,8 +4,8 @@
 ```shell
 $ sudo snap install go --classic
 $ sudo apt-get install -y build-essential
-$ git clone https://github.com/BrightID/idchain.git
-$ cd idchain
+$ git clone https://github.com/BrightID/IDChain.git
+$ cd IDChain
 $ make all
 $ echo "export PATH=$PATH:$PWD/build/bin" >> ~/.profile
 $ source ~/.profile
@@ -27,7 +27,7 @@ $ wget https://idchain.one/files/static-nodes.json
 $ geth --datadir . --networkid 74
 ```
 
-_The `node` folder will play as `datadir` for `geth` and can be anywhere, but it should not be inside `idchain` that we created and built `geth` in previous step._
+_The `node` folder will play as `datadir` for `geth` and can be anywhere, but it should not be inside `IDChain` that we created and built `geth` in previous step._
 
 
 ### Adding a Validator
@@ -89,5 +89,5 @@ $ cd ~/node
 $ bootnode -nodekey ./geth/nodekey -writeaddress
 ```
 - The format for `enode` address that should be added to `static-nodes.json` is `enode://NODE_ID@ip:port`.
-- The standard port for idchain validators will be 30329.
+- The standard port for IDChain validators will be 30329.
 - The new validator should configure the firewall on its server to open port 30329 to enable others to connect its node.
