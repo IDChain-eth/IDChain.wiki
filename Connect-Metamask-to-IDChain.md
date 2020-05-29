@@ -1,5 +1,5 @@
 You can connect Metamask to idchain using
-- `idchain` as `Network Name`
+- `IDChain` as `Network Name`
 - `https://idchain.one/rpc/` as `New RPC URL`
 - `74` as `ChainId`
 - `Eth` as `Symbol`
