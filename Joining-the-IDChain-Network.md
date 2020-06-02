@@ -78,7 +78,7 @@ Address: {...}
 $ rm key.priv
 # Creating password file to unlock account using that
 $ echo "YOUR PASSPHRASE" > password.txt
-$ geth --datadir . --syncmode full --port 30329 --networkid 74 --gasprice 10000000000 --unlock "YOUR ADDRESS" --password password.txt --mine
+$ geth --datadir . --syncmode full --port 30329 --networkid 74 --miner.gasprice 10000000000 --unlock "YOUR ADDRESS" --password password.txt --mine
 ```
 
 #### Adding the New Validator Address to Static Peers List
