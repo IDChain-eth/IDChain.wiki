@@ -89,5 +89,5 @@ $ cd ~/node
 $ bootnode -nodekey ./geth/nodekey -writeaddress
 ```
 - The format for `enode` address that should be added to `static-nodes.json` is `enode://NODE_ID@ip:port`.
-- The standard port for IDChain validators will be 30329.
+- The standard port for IDChain nodes will be 30329.
 - The new validator should configure the firewall on its server to open port 30329 to enable others to connect its node.
