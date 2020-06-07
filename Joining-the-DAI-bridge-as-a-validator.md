@@ -1,5 +1,3 @@
-## Run a bridge's validator
-
 first, you should share your validator address with the DAO to set your address as a validator, then you can run an oracle by:
 
 	$ wget https://github.com/poanetwork/tokenbridge/archive/2.1.0.zip
