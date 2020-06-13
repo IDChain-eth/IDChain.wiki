@@ -5,7 +5,7 @@ first, you should share your validator address with the DAO to set your address 
 	$ cd tokenbridge-2.1.0
 	$ wget https://github.com/poanetwork/tokenbridge-contracts/archive/4.1.1.zip
 	$ unzip 4.1.1.zip
-        $ rm contracts -r
+	$ rm contracts -r
 	$ mv ./tokenbridge-contracts-4.1.1 ./contracts
 	$ cp ./oracle/*.yml .
 	$ cp ./oracle/Dockerfile .
