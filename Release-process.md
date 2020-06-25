@@ -1,6 +1,6 @@
 # Releases
 ## Versioning and tagging
-The version of idchain-geth shall be the geth release version, prefixed with `idc`, e.g. `idc1.9.15-stable`. A git tag of this form will be created for each official release. 
+The version of idchain-geth shall be the geth release version, prefixed with `idc`. Examples: `idc1.9.15`, `idc1.9.15-u1-unstable`. A git tag of this form will be created for each official release.
 
 ## Upstream changes
 When there is a new release tagged in a go-ethereum release branch, we may choose to
