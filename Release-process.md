@@ -1,12 +1,18 @@
 # Releases
-IDChain closely follows the original go-ethereum release cycle. Whenever there is a new release of geth, we will release a new version of idchain based on the new geth release.
-
 ## Versioning
-The version of idchain-geth shall be the geth release version, prefixed with `idc`, e.g. `idc1.9.15-stable`
+The version of idchain-geth shall be the geth release version, prefixed with `idc`, e.g. `idc1.9.15-stable`.
+### Tagging
+A git tag will be created for each release. 
 
-## Release procedure
-When there is a new release tagged in a go-ethereum release branch:
+## Upstream changes
+When there is a new release tagged in a go-ethereum release branch, we may choose to
  1. create a pull request to merge the geth release branch into the according brightID release branch. Example: Pull request https://github.com/BrightID/IDChain/pull/3 merges the branch `/release/1.9` of go-ethereum into `/release/1.9` of IDChain.
- 1. merge pull request
- 1. create a version tag matching upstreams tag version. Example: if geth has tagged the release `v1.9.13`, we create a tag `idc1.9.13`)
+ 1. review and merge the pull request
+ 1. create a version tag matching the upstream version, so that it becomes an official IDChain release. Example: if geth has tagged the release `v1.9.13`, we create a tag `idc1.9.13`
+
+## Our changes
+When we make custom changes to our fork, we will
+ 1. commit or merge them into the `dev` branch
+ 1. create a pull request to merge them into the default branch for our repo (default branches have the form `release/<version>`).
+ 1. create a version tag matching the upstream version, but with an update version (`u-<number>`) appended. Examples: `idc1.9.13-u1`, `idc1.9.13-u2`, etc.
 
