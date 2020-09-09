@@ -42,6 +42,6 @@ For further launches use
 
 	$ env ORACLE_VALIDATOR_ADDRESS=<validator address> \
 		env ORACLE_VALIDATOR_ADDRESS_PRIVATE_KEY=<validator address private key> \
-		docker-compose up -d
+		docker-compose -f docker-compose-build.yml -f docker-compose-transfer.yml up -d
 
 You can see the list of validators [here](https://dai.idchain.one/status)
