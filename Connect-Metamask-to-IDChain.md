@@ -1,7 +1,7 @@
 You can connect Metamask to idchain using
 - `IDChain` as `Network Name`
 - `https://idchain.one/rpc/` as `New RPC URL`
-- `74` as `ChainId`
+- `0x4a` or `74` as `ChainId`
 - `Eidi` as `Symbol`
 - and `https://explorer.idchain.one` as `Block Explorer URL`
 
