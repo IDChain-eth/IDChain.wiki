@@ -47,9 +47,7 @@
 	Type=simple
 	Restart=always
 	RestartSec=1
-
-	# Replace USER with the user which service should run with
-	User=USER
+	User=root
 
 	# Update the pathes
 	ExecStart=/path/to/python3 -u /path/to/deadlock_resolver.py
