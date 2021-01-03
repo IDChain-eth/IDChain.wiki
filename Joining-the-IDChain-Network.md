@@ -81,7 +81,7 @@ $ echo "YOUR PASSPHRASE" > password.txt
 $ geth --datadir . --syncmode full --port 30329 --networkid 74 --miner.gasprice 10000000000 --unlock "YOUR ADDRESS" --password password.txt --mine --rpc --rpcapi 'eth,miner,clique,debug' --allow-insecure-unlock
 ```
 #### Running Deadlock Resolver
-Clique algorithm has a [known deadlock issue](https://github.com/ethereum/go-ethereum/issues/18402) where all the validators are waiting for each other and chain stop creating new blocks. This issue can be resolved using a simple script that monitor the node and if chain stopped, use `debug.setHead` to return the node state to `n/2+1` blocks ago where `n` is the number of validators. The only disadvantage of using such approach to resolve the deadlock is that it increases the number of blocks required to wait for finality from `n/2+1` to `n/2+2`. Validators should use following commands to run the deadlock resolver script:
+Clique algorithm has a [known deadlock issue](https://github.com/ethereum/go-ethereum/issues/18402) where all the validators are waiting for each other and chain stop creating new blocks. This issue can be resolved using a simple script that monitor the node and if chain stopped, use `debug.setHead` to return the node state to `n/2+1` blocks ago where `n` is the number of validators. The only disadvantage of using such approach to resolve the deadlock is that it increases the number of blocks required to wait for finality from `n/2+1` to `n/2+2`. Validators should use following commands to run the [deadlock resolver script](https://github.com/BrightID/IDChain/blob/release/1.9/deadlock_resolver.py):
 
 ```shell
 $ cd IDChain
