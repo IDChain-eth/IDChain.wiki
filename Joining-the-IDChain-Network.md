@@ -78,8 +78,17 @@ Address: {...}
 $ rm key.priv
 # Creating password file to unlock account using that
 $ echo "YOUR PASSPHRASE" > password.txt
-$ geth --datadir . --syncmode full --port 30329 --networkid 74 --miner.gasprice 10000000000 --unlock "YOUR ADDRESS" --password password.txt --mine
+$ geth --datadir . --syncmode full --port 30329 --networkid 74 --miner.gasprice 10000000000 --unlock "YOUR ADDRESS" --password password.txt --mine --rpc --rpcapi 'eth,miner,clique,debug' --allow-insecure-unlock
 ```
+#### Running Deadlock Resolver
+Clique algorithm has a [known deadlock issue](https://github.com/ethereum/go-ethereum/issues/18402) where all the validators are waiting for each other and chain stop creating new blocks. This issue can be resolved using a simple script that monitor the node and if chain stopped, use `debug.setHead` to return the node state to `n/2+1` blocks ago where `n` is the number of validators. The only disadvantage of using such approach to resolve the deadlock is that it increase the number of blocks required to wait for finality from `n/2+1` to `n/2+2`. Validators should use following commands to run the deadlock resolver script:
+
+```shell
+$ cd IDChain
+$ python3 deadlock_resolver.py
+```
+This script uses `eth` rpc api to get the last blocks, `clique` to get number of signers to calculate `n/2+1`, `debug` to return the node state using `debug.setHead` and `miner` to restart miner after returning state.
+The script can be tested by creating a file named `reset.it` beside that. If script working fine, it should call `debug.setHead` and restart  mining by calling `miner.stop` and `miner.start` and delete the `reset.it` file.
 
 #### Adding the New Validator Address to Static Peers List
 It's a good practice to add `enode` address for all validators to `static-nodes.json` file hosted on `https://idchain.one/files/static-nodes.json` to enable decentralized access to all peers for everyone that want to join the network.
