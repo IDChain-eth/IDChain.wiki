@@ -19,11 +19,18 @@ With such a configuration you should have something around one deadlock each hou
 
 
 ### Run as a service
-- ##### Get the python script
-	[deadlock_resolver.py](https://github.com/BrightID/IDChain/blob/release/1.9/deadlock_resolver.py)
-- ##### Create Service File
-	create a service file for the systemd as following. **/etc/systemd/system/deadlock-resolver.service**
-	and add the following content in it.
+To run [this script](https://github.com/BrightID/IDChain/blob/release/1.9/deadlock_resolver.py) as service:
+
+- Get the script using:
+
+`wget https://github.com/BrightID/IDChain/blob/release/1.9/deadlock_resolver.py`
+
+- Create a service file using:
+
+`sudo nano /etc/systemd/system/deadlock-resolver.service`
+
+with following content.
+
 	```
 	[Unit]
 	Description=IDChain deadlock resolver
@@ -40,7 +47,7 @@ With such a configuration you should have something around one deadlock each hou
 	[Install]
 	WantedBy=multi-user.target
 	```
-- ##### Enable Newly Added Service
+- Enable the service using:
 	```
 	$ sudo systemctl daemon-reload
 	$ sudo systemctl enable deadlock-resolver.service
