@@ -23,7 +23,7 @@ To run [this script](https://github.com/BrightID/IDChain/blob/release/1.9/deadlo
 
 - Get the script using:
 
-```$ wget https://github.com/BrightID/IDChain/blob/release/1.9/deadlock_resolver.py```
+```$ wget https://raw.githubusercontent.com/IDChain-eth/IDChain/release/1.9/deadlock_resolver.py```
 
 - Create a service file using:
 
