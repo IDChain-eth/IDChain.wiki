@@ -23,33 +23,35 @@ To run [this script](https://github.com/BrightID/IDChain/blob/release/1.9/deadlo
 
 - Get the script using:
 
-`wget https://github.com/BrightID/IDChain/blob/release/1.9/deadlock_resolver.py`
+```$ wget https://github.com/BrightID/IDChain/blob/release/1.9/deadlock_resolver.py```
 
 - Create a service file using:
 
-`sudo nano /etc/systemd/system/deadlock-resolver.service`
+```$ sudo nano /etc/systemd/system/deadlock-resolver.service```
 
 with following content.
 
-	```
-	[Unit]
-	Description=IDChain deadlock resolver
-	After=network.target
-	StartLimitIntervalSec=0
-	[Service]
-	Type=simple
-	Restart=always
-	RestartSec=1
-	User=root
+```
+[Unit]
+Description=IDChain deadlock resolver
+After=network.target
+StartLimitIntervalSec=0
+[Service]
+Type=simple
+Restart=always
+RestartSec=1
+User=root
 
-	# Update the pathes
-	ExecStart=/path/to/python3 -u /path/to/deadlock_resolver.py
-	[Install]
-	WantedBy=multi-user.target
-	```
+# Update the pathes
+ExecStart=/path/to/python3 -u /path/to/deadlock_resolver.py
+[Install]
+WantedBy=multi-user.target
+```
+Do not forget to replace `/path/to/deadlock_resolver.py` with the path you saved the script locally in.
+
 - Enable the service using:
-	```
-	$ sudo systemctl daemon-reload
-	$ sudo systemctl enable deadlock-resolver.service
-	$ sudo systemctl start deadlock-resolver.service
-	```
+```
+$ sudo systemctl daemon-reload
+$ sudo systemctl enable deadlock-resolver.service
+$ sudo systemctl start deadlock-resolver.service
+```
