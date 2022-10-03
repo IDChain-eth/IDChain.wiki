@@ -16,7 +16,7 @@ _The above routine tested with go1.14.2 installed by snap. If you have older ver
 
 > ❕The machine running geth should have at least 4GB of RAM and a swap file equal to the size of the RAM.
 
-> ❕ Syncing for the first time may require 8GB RAM.
+> ❕Syncing for the first time may require 8GB RAM.
 
 ```shell
 $ cd ~
