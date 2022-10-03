@@ -29,6 +29,7 @@ $ geth --datadir . --networkid 74
 
 _The `node` folder will play as `datadir` for `geth` and can be anywhere, but it should not be inside `IDChain` that we created and built `geth` in previous step._
 
+The machine running geth should have at least 4GB of RAM and a swap file equal to the size of the RAM.
 
 ### Adding a Validator
 
