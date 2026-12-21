@@ -96,3 +96,23 @@ $ bootnode -nodekey ./geth/nodekey -writeaddress
 - The format for `enode` address that should be added to `static-nodes.json` is `enode://NODE_ID@ip:port`.
 - The standard port for IDChain nodes will be 30329.
 - The new validator should configure the firewall on its server to open port 30329 to enable others to connect its node.
+
+#### Keeping Validators Connected
+Validators find each other through static peers, so a validator that becomes unreachable, or changes its IP address, can split the network into groups that can't reach each other. Each group keeps sealing its own branch until the next block may only be signed by validators in the other group, and then the chain stops. A validator's changed IP address stopped the chain this way on 2026-12-20.
+
+The deadlock resolver can't fix this alone: after a rewind, a node receives its own group's branch again and gets stuck at the same block. Once the groups are connected again, the resolvers work as usual.
+
+To keep validators connected:
+- Open port 30329 for TCP and UDP to everyone, not only to known IP addresses, so other nodes can still reach you after their own addresses change.
+- Add `--nat extip:YOUR_PUBLIC_IP` to the geth command you run, and restart geth once. `admin.nodeInfo.enode` then shows your full enode address with your public IP, ready to send for the list; without the flag, it may show `127.0.0.1`.
+- When your node's IP address changes, ask the maintainers of idchain.one to update your node's entry in [static-nodes.json](https://idchain.one/files/static-nodes.json), and ask the other validators to run the commands below.
+
+Any validator can run these commands to connect to every node in the list. They add the peers to the running node, so geth doesn't need a restart, and the downloaded file keeps the peers after the next restart:
+
+```shell
+$ cd ~/node
+$ wget -O static-nodes.json https://idchain.one/files/static-nodes.json
+$ for e in $(grep -o 'enode://[^"]*' static-nodes.json); do geth attach geth.ipc --exec "admin.addPeer('$e')"; done
+```
+
+If the chain stops for more than a few minutes even with the deadlock resolver running, it has probably split. Validators should then run the commands above: as soon as one of them connects the two groups, the resolvers bring the chain back together.
